@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Results</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Oxanium:wght@200..800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        background: url("<%= bgImage %>") no-repeat center center fixed;
+        background-size: cover;
+        background-position: center;
+      }
+    </style>
+    <link rel="stylesheet" type="text/css" href="/styles/results.css" />
+  </head>
+  <body>
+    <div class="overlay">
+      <div class="search-container">
+        <div class="header">
+          <a href="/" style="text-decoration: none; color: inherit">
+            <h1>ANI-INFO</h1>
+          </a>
+        </div>
+
+        <search id="search">
+          <form action="/results" method="POST">
+            <input
+              type="text"
+              id="search-bar"
+              name="search"
+              placeholder="Search anime..."
+              autofocus
+              autocomplete="off"
+            />
+            <button type="results" id="search-btn">Search</button>
+          </form>
+        </search>
+      </div>
+      <div class="searchResults">
+        Search results for:<em> <%=searchValue %></em>
+      </div>
+      <div class="results">
+        <% if (locals.aniData) {%><% aniData.forEach(data => { %>
+        <form action="/submit" method="POST" style="all: unset">
+          <input type="hidden" name="animeId" value=<%=data.id %> />
+          <button type="submit" style="all: unset">
+            <div class="results-item">
+              <div id="poster-image">
+                <% if (data.coverImage?.large) {%>
+                <img
+                  src="<%= data.coverImage.large %>"
+                  alt="cover image of anime"
+                />
+                <% } %>
+              </div>
+
+              <%if (data.isAdult) {%>
+              <div class="age-rating">18+</div>
+              <% }%>
+
+              <div id="title">
+                <% if (data.title.english) { %> <%= data.title.english%> 
+                  <% }else if(data.title.native){%><%=data.title.native %> 
+                  <% }else if(data.title.romaji){%><%=data.title.romaji %><% } %>
+              </div>
+            </div>
+          </button>
+        </form>
+        <% }) %> <% }%>
+      </div>
+    </div>
+  </body>
+</html>

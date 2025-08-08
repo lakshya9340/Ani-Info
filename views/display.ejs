@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@200..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" type="text/css" href="/styles/display.css" />
+  <style>
+
+  </style>
+  <title>ANI-INFO</title>
+</head>
+
+<body>
+   <button id="bulletIcon">
+        <img class="bulletSvg" src="/assets/bullet-list-svgrepo-com.svg" />
+  </button>
+  <div id="container" class="overlay">
+    <div class="header">
+      <a href="/" style="text-decoration: none; color: inherit;">
+        <h1>ANI-INFO</h1>
+      </a>
+    </div>
+    <div id="search">
+      <search>
+        <form action="/results" method="POST">
+          <input type="text" id="search-bar" name="search" placeholder="Search anime..." autocomplete="off"/>
+          <button type="results" id="search-btn">Search</button>
+        </form>
+      </search>
+    </div>
+  </div>
+  <div class="content">
+    <% if (locals.aniData ) { %>
+    <div id="banner-image">
+      <% if (aniData.Media.bannerImage) { %>
+        <img src="<%= aniData.Media.bannerImage %>" alt="banner image of anime" />
+        <% } %>
+    </div>
+    <div id="big-container">
+      <div id="container-2">
+        <div id="poster-image">
+          <% if (aniData.Media.coverImage?.large) {%>
+
+            <img src="<%= aniData.Media.coverImage.large %>" alt="cover image of anime" />
+            <% } %>
+        </div>
+        <div id="anime-meta">
+        <div id="aired">
+          <% if (aniData.Media.startDate?.year || aniData.Media.endDate?.year) { %>
+
+            Aired:-
+            (<%= aniData.Media.startDate.year %> - <%= aniData.Media.endDate.year%>)
+                <% } %>
+        </div>
+
+        <div id="ranking">
+          <% if (Rank && Rank.rank) { %>
+            <p>🏆 <strong>All-Time Rank:</strong>
+              <%= Rank.rank %>
+            </p>
+            <% } %>
+        </div>
+
+        <div id="Episodes">
+          <% if (aniData.Media.episodes) { %>
+
+            Episodes:-
+            <%= aniData.Media.episodes %>
+              <% } %>
+        </div>
+        </div>
+      </div>
+
+
+      <div id="container-3">
+        <div id="Title">
+          <div id="english-title">
+                <% if (aniData.Media.title.english) { %>
+
+                  <%= aniData.Media.title.english %>
+              <% } %>
+              </div>
+             <div id="native-romaji">
+            <% if (aniData.Media.title.native) { %>
+                   <%= aniData.Media.title.native %>
+                    <% } %>
+              <% if (aniData.Media.title.romaji) { %>
+                        || <%= aniData.Media.title.romaji %>
+                        <% } %>
+          </div>
+
+          </div>      
+         
+                
+                      
+       
+
+        <div id="genres">
+          <% if (aniData.Media.genres) { %>
+            Genre:- <% var Genre=aniData.Media.genres; for (var i=0; i<Genre.length; i++) { %>
+              <%= Genre[i] %>
+                <% } %>
+                  <% } %>
+        </div>
+
+        <div id="Description">
+          <div> <strong> Description </strong> :- </div>
+          <br/>
+          <div>
+          <% if (aniData.Media.description) { %>
+            <%- aniData.Media.description %>
+              <% } %>
+              </div>
+        </div>
+
+        <div id="Studio">
+          <% if (locals.Studio) { %>
+            Studio:-
+            <%= Studio%>
+              <% } %>
+        </div>
+      </div>
+    </div>
+
+    <% } %>
+
+  </div>
+</body>
+<script>
+  const navToggle = document.getElementById('bulletIcon');
+  const navbar = document.getElementById("container");
+
+  navToggle.addEventListener('click',() => {
+    navbar.classList.toggle('show');
+  })
+
+  let startY = 0;
+  navbar.addEventListener('touchstart',e =>{
+    startY = e.touches[0].clientY;
+  });
+
+  navbar.addEventListener('touchend',e =>{
+    let endY =
+    e.changedTouches[0].clientY;
+    if(startY - endY > 50){
+      navbar.classList.remove('show');
+    }
+  })
+</script>
+
+</html>
