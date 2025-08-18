@@ -30,20 +30,19 @@ body{
     position: fixed;
     top: 0;
     z-index: 100; 
-    transition: transform 0.8s ease, opacity 0.8s ease;     
+    /* transition: transform 0.8s ease, opacity 0.8s ease;      */
 }
 
 .overlay{
-        background-color:rgba(20, 20, 20, 0.541);
+       background-color: #26374e7a;
         width: 100%;
-       
         top: 0;
         left: 0;
         transition: background-color 1s ease,color .2s;
     }
 
 .overlay:hover{
-    background-color:rgba(20, 20, 20, 0.818) ;
+    background-color:#1f2937b5;
     
 }
 
@@ -67,17 +66,23 @@ body{
     flex-direction: column;
     width: fit-content;
     align-items: center;
+    margin: 20px;
+
 }
 
 #container-3{
     display: flex;
     flex-direction: column;
-    margin-top: 30px;
+    margin-top: 20px;
+    margin-left: 10px;
     font-size: 1em;
     gap: 10px;
     height: auto;
     min-height: 100vh;  
- 
+    background-color: #1f2937;
+    padding: 10px;
+    border-radius: 10px;
+
 }
 
 #big-container{
@@ -86,25 +91,35 @@ body{
     position: relative;
     box-shadow: 0px -5px 20px 10px black;
     padding: 10px;
+    background:linear-gradient(135deg, #0a0f1c, #1c2a3a);
+    
 }
+
+#descContainer{
+    background: #ffffff2a;
+    padding: 10px;
+    border-radius: 10px;
+}
+
 #Title{
     margin-bottom: 10px;
 }
 
 #english-title{
     /* font-size: 3rem; */
-     font-size: clamp(2.5rem,4dvw ,4rem);
+     font-size: clamp(2rem,3dvw ,3rem);
+     font-weight: bold;
 }
 
 #native-romaji{
     /* font-size: 2rem; */
-    font-size: clamp(2rem,3dvw ,3rem);
+    font-size: clamp(1.5rem,1.5dvw ,2.5rem);
 }
 
 #banner-image {
     position: relative;
     width: 100%;
-    height: 400px;
+    height: 350px;
     overflow: hidden;
     display: flex;
     align-items: center;
@@ -122,101 +137,253 @@ body{
 
 
 #poster-image{
-    margin: 30px;
-    box-shadow: 0px 5px 20px 10px black;
+    margin-bottom: 20px;
+    box-shadow: 5px 5px 20px 5px black;
     overflow: hidden;
+    width:225px;
+    aspect-ratio: 2/3;
 }
 
 #poster-image img{
     object-fit: cover;
     height: 100%;
 }
-#search{
-    display: flex;
-    justify-content: center;
-    align-items: center;
+
+#search {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #0707072a;
+  border-radius: 50px;
+  border: 1px solid #0707072a;
 }
-#search-bar{
-    /* width: 50%;
-    height: 50px; */
- 
-    font-size: 25px;
-    border: none;
-    outline: none;
-    border-radius: 25px;
-    font-size: clamp(1rem,2dvw ,2.5rem);
-    background-color: #222222ab;
-    color:#fff ;
-    border: 1px solid #222 ;
-    padding: 7px;
+
+#search-bar {
+  border: none;
+  outline: none;
+  background: rgba(255, 255, 255, 0);
+  font-size: clamp(1rem, 2dvw, 2.5rem);
+  color: inherit;
+  padding: 7px;
 }
 
 #search-bar::placeholder {
   font-style: italic;
-        font-size: clamp(1rem,2dvw ,2.5rem);
-
+  font-size: clamp(1rem, 2dvw, 2.5rem);
 }
 
-#search-bar:hover{
-    border: 1px solid #fff;
-}
-#search-bar[autocomplete] {
-      font-size: clamp(1rem,2dvw ,2.5rem);
-
-
+#search:hover {
+  border: 1px solid #ffffff7a;
+  border-radius: 50px;
 }
 
-#search-btn{
-    /* width: 15%;
+#search-btn {
+  /* width: 15%;
     height: 50px; */
-    border-radius: 25px;
-    font-size: 25px;
-    border: none;
-    background-color: #2a94d6;
-    border: 1px solid #2a94d6 ;
-    color: white;
-    cursor: pointer;
-    border-radius: 35px;
-    font-size: clamp(1rem,2dvw ,2rem);
-    transition: background-color 0.6s ease;
-    margin-left: 10px;
-    padding: 7px;
+
+  border: none;
+  background-color: #005eff;
+  color: white;
+  cursor: pointer;
+  border-radius: 35px;
+  font-size: clamp(1rem, 1.5dvw, 2rem);
+  transition: background-color 0.6s ease;
+  margin: 2px 5px 2px 10px;
+  padding: 10px 15px;
 }
 
-#search-btn:hover{
-   border: 1px solid white;
-   background-color: #319bdc;
+#search-btn:hover {
+    background-color: #007aff;
 }
 
-#aired{
+#anime-meta{
+    background-color: #1f2937;
+    padding: 10px;
+    border-radius: 10px;
     font-size: clamp(1rem,2dvw ,1.5rem);
+    height:fit-content;
 }
 
-#ranking {
-    font-size: clamp(1rem,2dvw ,1.5rem);
-}
-
-#Episodes{
-    font-size: clamp(1rem,2dvw ,1.5rem);
-}
 #genres{
     font-size: clamp(1.5rem,1.5dvw ,2.5rem);
     word-spacing: 5px;
 }
 
-#Description{
+svg{
+  height: clamp(1rem, 1.5rem, 2rem);
+  width: clamp(1rem, 1.5rem, 2rem);
+  padding-right: 5px;
+}
 
+.svgElement{
+    display: flex;
+    margin: 10px 0;
+}
+
+.genre {
+  display: inline-block;
+  padding: 4px 10px;
+  margin: 3px;
+  border-radius: 999px;
+  font-size: clamp(1rem,1dvw ,2rem);
+  font-weight: 600;
+  background: rgba(255,255,255,0.1);
+}
+
+#Description{
     font-size: clamp(1rem,1dvw ,2rem);
+    margin-bottom: 10px;
 }
 
 #Studio{
     font-size: clamp(1.5rem,1.5dvw ,2.5rem);
 }
-/* 
-#anime-meta{
-    background-color: #0e0e0e;
+
+
+/* <-------------------------------Character CSS----------------------------> */
+#characterTitle{
+    font-size: clamp(1.5rem,1.5dvw ,2.5rem);
+    margin: 20px;
+}
+
+#characterDescription{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    align-items: center;
+    justify-content:space-evenly;
+    column-gap: 2vh;
+    row-gap: 2vw;
+    max-height: 625px;
+    overflow-y: auto;
+}
+
+#characterDescription::-webkit-scrollbar {
+  width: 6px; /* slim width */
+}
+
+#characterDescription::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#characterDescription::-webkit-scrollbar-thumb {
+  background: rgba(0, 122, 255, 0.5); /* blue semi-transparent */
+  border-radius: 6px;
+  transition: background 0.3s;
+}
+
+#characterDescription::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 122, 255, 0.8); /* brighter blue on hover */
+}
+
+/* ===== For Firefox ===== */
+#characterDescription {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0,122,255,0.5) transparent;
+}
+ 
+.characterDiv{
+    display: flex;
+    justify-content: space-between;
+    background-color: #ffffff2a;
+    border-radius: 10px;
+    overflow:hidden;
+    color: #f1f1f1ab;
+    transition: box-shadow 0.3s ease;
+   
+}
+
+.characterDiv:hover{
+    box-shadow: 0px 0px 20px 0px rgba(0, 122, 255, 0.6);
+}
+
+.characterDetails{
+    display: flex;
+}
+
+.characterDiv img{
+     aspect-ratio: 2/3;
+    width: 80px;
+    object-fit: cover;
+    background-position: center;
+}
+
+
+.characterDesc, .voiceActorDesc,.staffDesc {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
     padding: 10px;
-} */
+}
+
+.voiceActorDesc{
+    align-items: flex-end;
+    text-align: end;
+}
+
+/* <-----------------------Staff CSS ------------------------------> */
+#staffDescription{
+    display: grid;
+    grid-template-columns: auto auto;
+    align-items: center;
+    justify-content:space-evenly;
+    column-gap: 2vh;
+    row-gap: 2vw;
+    max-height: 625px;
+    overflow-y: auto;
+}
+
+#staffTitle{
+    font-size: clamp(1.5rem,1.5dvw ,2.5rem);
+    margin: 20px;
+}
+
+#staffDescription::-webkit-scrollbar {
+  width: 6px; /* slim width */
+}
+
+#staffDescription::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#staffDescription::-webkit-scrollbar-thumb {
+  background: rgba(0, 122, 255, 0.5); /* blue semi-transparent */
+  border-radius: 6px;
+  transition: background 0.3s;
+}
+
+#staffDescription::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 122, 255, 0.8); /* brighter blue on hover */
+}
+
+/* ===== For Firefox ===== */
+#staffDescription {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0,122,255,0.5) transparent;
+}
+ 
+.staffDiv{
+    display: flex;
+    justify-content: space-between;
+    background-color: #ffffff2a;
+    border-radius: 10px;
+    overflow:hidden;
+    color: #f1f1f1ab;
+    transition: box-shadow 0.3s ease;
+}
+
+.staffDiv:hover{
+  box-shadow: 0px 0px 20px 0px rgba(0, 122, 255, 0.6);
+}
+.staffDetails{
+    display: flex;
+}
+
+.staffDiv img{
+    aspect-ratio: 2/3;
+    width: 80px;
+    object-fit: cover;
+    background-position: center;
+}
 
 @media screen and (max-width:900px){
     #big-container{
@@ -225,11 +392,14 @@ body{
         align-items: center;
         position: relative;
     }
+    #container-3{
+    margin: 0;
+   }
     #container-2{
         position: relative;
         flex-direction: row;
         align-items: normal;
-        
+        margin: 0;
     }
     #poster-image {
         position: relative;
@@ -238,10 +408,14 @@ body{
          aspect-ratio: 2/3;
         max-width: 180px;
     }
-    #container-3{
+
+    #anime-meta{
+        margin-left: 20px;
+    }
+    /* #container-3{
         position: relative;
         transform: translateY(-15vh);
-    }
+    } */
     
     #banner-image{
         height: 200px;
@@ -250,13 +424,24 @@ body{
 
 @media screen and (max-width:600px){
  #poster-image {
-        max-width: 140px;
+    
+        max-height: 225px;
+        width: fit-content;
     }
 
-#container-3{
+#poster-image img{
+    object-fit: cover;
+    background-position: center center;
+}    
+
+#container-2{
+    margin-top: 0;
+}
+
+/* #container-3{
         position: relative;
         transform: translateY(-10vh);
-    }   
+    }    */
 
 #container{    
     transform:translateY(-100%);

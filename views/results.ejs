@@ -9,11 +9,6 @@
       rel="stylesheet"
     />
     <style>
-      body {
-        background: url("<%= bgImage %>") no-repeat center center fixed;
-        background-size: cover;
-        background-position: center;
-      }
     </style>
     <link rel="stylesheet" type="text/css" href="/styles/results.css" />
   </head>
@@ -57,11 +52,9 @@
                 />
                 <% } %>
               </div>
-
               <%if (data.isAdult) {%>
               <div class="age-rating">18+</div>
               <% }%>
-
               <div id="title">
                 <% if (data.title.english) { %> <%= data.title.english%> 
                   <% }else if(data.title.native){%><%=data.title.native %> 

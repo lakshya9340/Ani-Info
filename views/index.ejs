@@ -3,41 +3,299 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@200..800&display=swap" rel="stylesheet">
-  <style>
-  body {
-    background: url("<%= bgImage %>") no-repeat center center fixed;
-    background-size: cover;
-    background-position: center center;
-  }
-</style>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Oxanium:wght@200..800&display=swap"
+      rel="stylesheet"
+    />
+    <style></style>
 
     <link rel="stylesheet" type="text/css" href="/styles/main.css" />
     <title>ANI-INFO</title>
   </head>
- 
+
   <body>
-    <div class="overlay">
-      <header>
-        <h1>ANI-INFO</h1>
-      </header>
-
-      <search id="search">
-        <form action="/results" method="POST">
-          <input
-            type="text"
-            id="search-bar"
-            name="search"
-            placeholder="Search anime..."
-            autofocus 
-            autocomplete="off"
-          />
-          <button type="results" id="search-btn">Search</button>
-        </form>
-      </search>
+    <div>
+      <div id="container" class="overlay">
+        <div class="header">
+          <h1>ANI-INFO</h1>
+        </div>
+        <div id="search">
+          <search>
+            <form action="/results" method="POST">
+              <input
+                type="text"
+                id="search-bar"
+                name="search"
+                placeholder="Search anime..."
+                autocomplete="off"
+              />
+              <button type="results" id="search-btn">Search</button>
+            </form>
+          </search>
+        </div>
+      </div>
+       <div class="swiper mySwiper">
+        <div class="swiper-wrapper">
+           <% if (locals.aniData) {%><% aniData.Current_Season.media.forEach(data => { %>
+              <div class="swiper-slide">
+                <div class="bannerContainer" style="background-image: url('<%= data.bannerImage %>');">
+                  <div class="overlayGradient">
+                        <form action="/submit" method="POST" style="all: unset">
+                          <input type="hidden" name="animeId" value=<%= data.id %> />
+                          <button type="submit" style="all: unset">
+                      <div class="overlayContent">
+                        <div class="cover">
+                          <img src="<%= data.coverImage.large %>" alt="<%= data.title.english %>">
+                        </div>
+                        <div class="aniName">
+                          <% if (data.title.english) { %>
+                            <p><%= data.title.english %></p>
+                          <% }else if(data.title.native){ %>
+                            <p><%= data.title.native %></p>
+                          <% } %>
+                          </div>
+                        </div>
+                      </button>
+                    </form>
+                      </div>
+                    </div>
+              </div>
+            <% })%> <% } %>
+        </div>
+          <div class="swiper-button-next"></div>
+          <div class="swiper-button-prev"></div>
+          <div class="swiper-pagination"></div>
+     </div>
+      
+      </div>
+      <div class="sort">
+        <div class = sortBtnDiv>
+          <div class="sortType">
+          <div class="fireSvg">
+            <svg width="64px" height="64px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g id="SVGRepo_bgCarrier" stroke-width="0"/>
+            <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"/>
+            <g id="SVGRepo_iconCarrier">
+            <path d="M5.926 20.574a7.26 7.26 0 0 0 3.039 1.511c.107.035.179-.105.107-.175-2.395-2.285-1.079-4.758-.107-5.873.693-.796 1.68-2.107 1.608-3.865 0-.176.18-.317.322-.211 1.359.703 2.288 2.25 2.538 3.515.394-.386.537-.984.537-1.511 0-.176.214-.317.393-.176 1.287 1.16 3.503 5.097-.072 8.19-.071.071 0 .212.072.177a8.761 8.761 0 0 0 3.003-1.442c5.827-4.5 2.037-12.48-.43-15.116-.321-.317-.893-.106-.893.351-.036.95-.322 2.004-1.072 2.707-.572-2.39-2.478-5.105-5.195-6.441-.357-.176-.786.105-.75.492.07 3.27-2.063 5.352-3.922 8.059-1.645 2.425-2.717 6.89.822 9.808z" fill="#007aff"/>
+            </g>
+            </svg>
+          </div>
+          <div class="sortName">Popular Now</div>
+          </div>
+          <div class="scrollBtn">
+            <button class="leftScroll" onclick="scrollLefts('Popular')">
+              <svg width="72px" height="72px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M14.5 17L9.5 12L14.5 7" stroke="#0091ff" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <button class="rightScroll" onclick="scrollRight('Popular')">
+              <svg width="72px" height="72px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9.5 7L14.5 12L9.5 17" stroke="#0091ff" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="results" id="Popular">
+          <% if (locals.aniData) {%><% aniData.popular.media.forEach(data => { %>
+          <form action="/submit" method="POST" style="all: unset">
+            <input type="hidden" name="animeId" value=<%= data.id %> />
+            <button type="submit" style="all: unset">
+              <div class="results-item">
+                <div id="poster-image">
+                  <% if (data.coverImage?.large) {%>
+                  <img
+                    src="<%= data.coverImage.large %>"
+                    alt="cover image of anime"
+                  />
+                  <% } %>
+                </div>
+                <%if (data.isAdult) {%>
+                <div class="age-rating">18+</div>
+                <% }%>
+                <div id="title">
+                  <% if (data.title.english) { %> <%= data.title.english%> 
+                  <%}else if(data.title.native){%><%=data.title.native %> 
+                  <% }else if(data.title.romaji){%><%=data.title.romaji %><% } %>
+                </div>
+              </div>
+            </button>
+          </form>
+          <% }) %> <% }%>
+        </div>
+      </div>
+      <div class="sort">
+        <div class="sortBtnDiv">
+      <div class="sortType">    
+        <div class="trendingSvg">
+          <svg width="64px" height="64px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g id="SVGRepo_bgCarrier" stroke-width="0"/>
+            <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"/>
+            <g id="SVGRepo_iconCarrier"> <path d="M3 17L8.29289 11.7071C8.68342 11.3166 9.31658 11.3166 9.70711 11.7071L12.2929 14.2929C12.6834 14.6834 13.3166 14.6834 13.7071 14.2929L21 7M21 7H16M21 7V12" stroke="#007aff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/> </g>
+          </svg>
+        </div>
+        <div class="sortName">Trending</div>
+      </div>  
+          <div class="scrollBtn">
+            <button class="leftScroll" onclick="scrollLefts('Trending')">
+              <svg width="72px" height="72px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M14.5 17L9.5 12L14.5 7" stroke="#0091ff" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <button class="rightScroll" onclick="scrollRight('Trending')">
+              <svg width="72px" height="72px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9.5 7L14.5 12L9.5 17" stroke="#0091ff" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="results" id="Trending">
+          <% if (locals.aniData) {%><% aniData.trending.media.forEach(data => { %>
+          <form action="/submit" method="POST" style="all: unset">
+            <input type="hidden" name="animeId" value=<%= data.id %> />
+            <button type="submit" style="all: unset">
+              <div class="results-item">
+                <div id="poster-image">
+                  <% if (data.coverImage?.large) {%>
+                  <img
+                    src="<%= data.coverImage.large %>"
+                    alt="cover image of anime"
+                  />
+                  <% } %>
+                </div>
+                <%if (data.isAdult) {%>
+                <div class="age-rating">18+</div>
+                <% }%>
+                <div id="title">
+                  <% if (data.title.english) { %> <%= data.title.english%> 
+                  <%}else if(data.title.native){%><%=data.title.native %> 
+                  <% }else if(data.title.romaji){%><%=data.title.romaji %><% } %>
+                </div>
+              </div>
+            </button>
+          </form>
+          <% }) %> <% }%>
+        </div>
+      </div>
+        
+      <div class="sort">
+        <div class="sortBtnDiv">
+        <div class="sortType"> 
+          
+          <div class="leaderboardSvg">
+            <svg fill="#007aff" width="64px" height="64px" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <g id="SVGRepo_bgCarrier" stroke-width="0"/>
+            <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"/>
+            <g id="SVGRepo_iconCarrier">
+            <path d="M6.5,12h-4a.5.5,0,0,0-.5.5V20H7V12.5A.5.5,0,0,0,6.5,12Z"/>
+            <path d="M14,4H10a.5.5,0,0,0-.5.5V20h5V4.5A.5.5,0,0,0,14,4Z"/>
+            <path d="M21.5,8h-4a.5.5,0,0,0-.5.5V20h5V8.5A.5.5,0,0,0,21.5,8Z"/>
+            </g>
+            </svg>
+          </div>
+          <div class="sortName">All Time Best Anime</div>
+        </div>   
+            <div class="scrollBtn">
+             <button class="leftScroll" onclick="scrollLefts('All_time_best')">
+              <svg width="72px" height="72px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M14.5 17L9.5 12L14.5 7" stroke="#0091ff" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <button class="rightScroll" onclick="scrollRight('All_time_best')">
+              <svg width="72px" height="72px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9.5 7L14.5 12L9.5 17" stroke="#0091ff" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            </div>
+          </div>
+          <div class="results" id="All_time_best">
+          <% if (locals.aniData) {%><% aniData.All_time_best.media.forEach(data => { %>
+          <form action="/submit" method="POST" style="all: unset">
+            <input type="hidden" name="animeId" value=<%= data.id %> />
+            <button type="submit" style="all: unset">
+              <div class="results-item">
+                <div id="poster-image">
+                  <% if (data.coverImage?.large) {%>
+                  <img
+                    src="<%= data.coverImage.large %>"
+                    alt="cover image of anime"
+                  />
+                  <% } %>
+                </div>
+                <%if (data.isAdult) {%>
+                <div class="age-rating">18+</div>
+                <% }%>
+                <div id="title">
+                  <% if (data.title.english) { %> <%= data.title.english%>
+                   <% }else if(data.title.native){%><%=data.title.native %> 
+                   <% }else if(data.title.romaji){%><%=data.title.romaji %><% } %>
+                </div>
+              </div>
+            </button>
+          </form>
+          <% }) %> <% }%>
+        </div>
+      </div>
     </div>
-
+    </div>
   </body>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+  <script>
+     const swiper = new Swiper(".mySwiper", {
+      loop:true,
+
+      autoplay:{
+        delay:5000,
+        disableOnInteraction:false,
+      },
+
+      navigation: {
+        nextEl: ".swiper-button-next",
+        prevEl: ".swiper-button-prev",
+      },
+       pagination: {
+        el: ".swiper-pagination",
+        clickable: true,
+        renderBullet: function (index, className) {
+          return '<span class="' + className + '">' + "</span>";
+        },
+      },
+    });
+
+  // const navToggle = document.getElementById('bulletIcon');
+  // const navbar = document.getElementById("container");
+
+  // navToggle.addEventListener('click',() => {
+  //   navbar.classList.toggle('show');
+  // })
+
+  // let startY = 0;
+  // navbar.addEventListener('touchstart',e =>{
+  //   startY = e.touches[0].clientY;
+  // });
+
+  // navbar.addEventListener('touchend',e =>{
+  //   let endY =
+  //   e.changedTouches[0].clientY;
+  //   if(startY - endY > 50){
+  //     navbar.classList.remove('show');
+  //   }
+  // })
+  
+  // const scrollAmount = 300;
+  function scrollRight(id){
+    console.log("right button clicked");
+     document.getElementById(id).scrollBy({left:600,behavior:"smooth"});
+  }
+
+  function scrollLefts(id){
+    console.log("left button clicked");
+     document.getElementById(id).scrollBy({left:-600,behavior:"smooth"});
+  }
+  
+  </script>
 </html>
